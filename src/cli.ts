@@ -17,7 +17,7 @@
 
 import { parseArgs } from 'node:util';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { runBenchmark, createOpenAIAdapter } from 'nexus-agents';
 import { SweBenchProAdapter } from './adapter.js';
@@ -178,7 +178,7 @@ export async function main(argv: readonly string[]): Promise<number> {
 }
 
 function isDirectExecution(argvPath: string | undefined): boolean {
-  return argvPath !== undefined && import.meta.url === pathToFileURL(resolve(argvPath)).href;
+  return argvPath !== undefined && import.meta.url === pathToFileURL(realpathSync(argvPath)).href;
 }
 
 if (isDirectExecution(process.argv[1])) {
